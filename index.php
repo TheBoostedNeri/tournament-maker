@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 $showNavbar = true;
 
-include __DIR__ . '/Private/ConnectionTournament.php';
+include __DIR__ . '/Private/Connection.php';
 
 
 $page = $_GET['page'] ?? 'general/homepage';
@@ -25,14 +25,14 @@ $page = $_GET['page'] ?? 'general/homepage';
 <?php
 $file = __DIR__ . '/inc/' . $page . '.inc.php';
 
+if ($showNavbar) {
+    include __DIR__ . '/inc/navbar.inc.php';
+}
+
 if (file_exists($file)) {
     include $file;
 } else {
     echo "Page not found";
-}
-
-if ($showNavbar) {
-    include __DIR__ . '/inc/navbar.inc.php';
 }
 ?>
 
