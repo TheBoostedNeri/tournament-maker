@@ -43,10 +43,10 @@ body {
 
 .navbar {
     position: static;
-    width: min(760px, 100%);
+    width: min(860px, 100%);
     margin-bottom: 20px;
     padding: 8px;
-    border-radius: 10px;
+    border-radius: 100px;
     background: #0f1620;
     border: 1px solid #2f3b4d;
     display: flex;
