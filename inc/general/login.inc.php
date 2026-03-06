@@ -23,6 +23,4 @@
 
         <button type="submit" class="auth-btn">Login</button>
     </form>
-
-    <p class="auth-switch">No account yet? <a href="index.php?page=general/register">Create one</a></p>
 </div>

@@ -128,11 +128,6 @@ body {
     gap: 6px;
 }
 
-.form-row.two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
 
 .form-group label {
     font-weight: 700;
@@ -203,24 +198,6 @@ body {
     border-color: rgba(41, 179, 107, 0.35);
 }
 
-.auth-switch {
-    margin: 16px 0 0;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.auth-switch a {
-    color: #ffd7a8;
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.auth-switch a:hover,
-.auth-switch a:focus-visible {
-    text-decoration: underline;
-    outline: none;
-}
 
 @keyframes card-enter {
     from {
@@ -250,9 +227,5 @@ body {
         text-align: center;
         padding: 9px 8px;
         font-size: 0.78rem;
-    }
-
-    .form-row.two-col {
-        grid-template-columns: 1fr;
     }
 }

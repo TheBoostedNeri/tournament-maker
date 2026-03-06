@@ -5,6 +5,5 @@
         <a href="php/logout.php">Logout</a>
     <?php else: ?>
         <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
-        <a class="<?php echo $currentPage === 'general/register' ? 'active' : ''; ?>" href="index.php?page=general/register">Register</a>
     <?php endif; ?>
 </nav>
