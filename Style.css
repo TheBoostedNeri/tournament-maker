@@ -6,7 +6,7 @@
     --line: #2f3b4d;
     --text: #ecf2f8;
     --text-muted: #9ba8b8;
-    --brand: #d62828;
+    --brand: #000000;
     --brand-deep: #9f1d1d;
     --accent: #f77f00;
     --success: #29b36b;
@@ -38,24 +38,89 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 18px 16px 24px;
+}
+
+.navbar-shell {
+    position: sticky;
+    top: 0;
+    width: min(11200px, 100%);
+    margin-bottom: 20px;
+    z-index: 25;
 }
 
 .navbar {
-    position: static;
-    width: min(860px, 100%);
-    margin-bottom: 20px;
-    padding: 8px;
-    border-radius: 100px;
-    background: #0f1620;
-    border: 1px solid #2f3b4d;
+    position: relative;
+    z-index: 2;
+    padding: 9px;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 8px;
-    box-shadow: none;
+    isolation: isolate;
+}
+
+.navbar-progressive-blur {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    inset: -6px -28px -170px -28px;
+}
+
+.blur-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+}
+
+
+.navbar-progressive-blur > .blur-layer:nth-child(1) {
+    background-color: rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(2px);
+    --webkit-backdrop-filter: blur(2px);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 0) 86%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 0) 86%);
+    z-index: 1;
+}
+
+.navbar-progressive-blur > .blur-layer:nth-child(2) {
+    background-color: rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(4px);
+    --webkit-backdrop-filter: blur(4px);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 93%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 93%);
+    z-index: 2;
+}
+
+.navbar-progressive-blur > .blur-layer:nth-child(3) {
+    background-color: rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(8px);
+    --webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 79%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 79%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 0) 100%);
+    z-index: 3;
+}
+
+.navbar-progressive-blur > .blur-layer:nth-child(4) {
+    background-color: rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(16px);
+    --webkit-backdrop-filter: blur(16px);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 1) 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 1) 100%);
+    z-index: 4;
+}
+
+.navbar-progressive-blur > .blur-layer:nth-child(5) {
+    background-color: rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(32px);
+    --webkit-backdrop-filter: blur(32px);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 93%, rgba(0, 0, 0, 1) 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 93%, rgba(0, 0, 0, 1) 100%);
+    z-index: 5;
 }
 
 .navbar a {
+    position: relative;
+    overflow: hidden;
     color: var(--text);
     text-decoration: none;
     font-weight: 700;
@@ -64,57 +129,124 @@ body {
     font-size: 0.84rem;
     padding: 10px 16px;
     border-radius: 999px;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
+    transition: border-color 0.1s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar a::before {
+    content: "";
+    position: absolute;
+    left: -45%;
+    top: -72%;
+    width: 36%;
+    height: 245%;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transform: rotate(-20deg) translateX(-16px);
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, #fff 78%, transparent) 0%,
+        color-mix(in srgb, #fff 40%, transparent) 34%,
+        color-mix(in srgb, #fff 8%, transparent) 56%,
+        transparent 76%
+    );
+    filter: blur(0.25px);
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    top: 16%;
+    right: 16%;
+    width: 18%;
+    height: 18%;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.72);
+    transition: opacity 0.26s ease, transform 0.3s ease;
 }
 
 .navbar a:hover,
 .navbar a:focus-visible {
-    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
-    border-color: rgba(255, 255, 255, 0.25);
-    outline: none;
+    box-shadow:
+            inset 1.8px 2px 0 -1.3px color-mix(in srgb, #fff 72%, transparent),
+            inset -1.6px -2.3px 0 -1.6px color-mix(in srgb, #fff 72%, transparent),
+            inset 0 -5px 8px -6px color-mix(in srgb, #000 42%, transparent),
+            0 2px 6px color-mix(in srgb, #000 26%, transparent);
 }
 
+.navbar a:hover::before,
+.navbar a:focus-visible::before {
+    opacity: 1;
+    animation: nav-specular-sweep 680ms cubic-bezier(0.32, 0.88, 0.22, 1) both;
+}
+
+.navbar a:hover::after,
+.navbar a:focus-visible::after {
+    opacity: 0.95;
+    transform: scale(1);
+}
+
+
 .navbar a.active {
-    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
-    border-color: rgba(255, 255, 255, 0.25);
+    background: color-mix(in srgb, #bbbbbc 30%, transparent);
+    box-shadow:
+        inset 1.8px 2px 0 -1.3px color-mix(in srgb, #fff 72%, transparent),
+        inset -1.6px -2px 0 -1.6px color-mix(in srgb, #fff 72%, transparent),
+        inset 0 -5px 8px -6px color-mix(in srgb, #000 42%, transparent),
+        0 2px 6px color-mix(in srgb, #000 26%, transparent);
+}
+
+.navbar a.active::before {
+    opacity: 0.6;
+}
+
+.navbar a.active::after {
+    opacity: 0.78;
+    transform: scale(0.95);
 }
 
 .auth-container {
-    width: min(100%, 470px);
-    background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--brand);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    padding: 28px 24px 22px;
+    width: min(100%, 500px);
+    background: color-mix(in srgb, #121924 62%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 14%, transparent);
+    border-radius: 18px;
+    box-shadow:
+        0 20px 34px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent),
+        inset 0 -18px 26px color-mix(in srgb, #000 24%, transparent);
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    padding: 30px 24px 24px;
     position: relative;
     overflow: hidden;
     animation: card-enter 0.4s ease both;
+    margin-top: clamp(70px, 10vh, 118px);
 }
 
 .auth-container::before {
     content: "";
     position: absolute;
-    top: -30px;
-    right: -30px;
-    width: 120px;
-    height: 120px;
-    border: 2px solid rgba(247, 127, 0, 0.18);
-    border-radius: 50%;
+    top: 1px;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: color-mix(in srgb, #fff 46%, transparent);
+    opacity: 0.45;
 }
 
 .auth-title {
     margin: 0;
-    font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+    font-size: clamp(1.45rem, 2.2vw, 1.82rem);
     font-weight: 800;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
 }
 
 .auth-subtitle {
-    margin: 8px 0 20px;
-    color: var(--text-muted);
+    margin: 8px 0 22px;
+    color: color-mix(in srgb, #d7deea 68%, transparent);
     font-size: 0.94rem;
 }
 
@@ -128,35 +260,43 @@ body {
     gap: 6px;
 }
 
+.form-row.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
 
 .form-group label {
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: #d4dbe5;
+    color: color-mix(in srgb, #fff 82%, transparent);
 }
 
 .form-group input {
     width: 100%;
-    background: #0f1620;
+    background: color-mix(in srgb, #090f17 74%, transparent);
     color: var(--text);
-    border: 1px solid #334258;
+    border: 1px solid color-mix(in srgb, #9fb0c7 24%, transparent);
     border-radius: var(--radius-md);
     padding: 12px 13px;
     font-size: 0.97rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .form-group input:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.16);
+    background: color-mix(in srgb, #121a26 84%, transparent);
+    border-color: color-mix(in srgb, #fff 34%, transparent);
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, #cdd8ea 12%, transparent),
+        inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
 }
 
 .auth-btn {
     margin-top: 8px;
-    border: 0;
+    border: 1px solid color-mix(in srgb, #fff 22%, transparent);
     border-radius: var(--radius-md);
     padding: 12px 16px;
     font-size: 0.96rem;
@@ -164,16 +304,22 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #fff;
-    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+    background: color-mix(in srgb, #d7dce4 18%, transparent);
     cursor: pointer;
     transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, #fff 38%, transparent),
+        inset 0 -8px 14px color-mix(in srgb, #000 30%, transparent);
 }
 
 .auth-btn:hover,
 .auth-btn:focus-visible {
     transform: translateY(-1px);
-    box-shadow: 0 12px 22px rgba(214, 40, 40, 0.35);
-    filter: brightness(1.05);
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 color-mix(in srgb, #fff 48%, transparent),
+        inset 0 -8px 14px color-mix(in srgb, #000 32%, transparent);
+    filter: brightness(1.06);
     outline: none;
 }
 
@@ -187,17 +333,35 @@ body {
 }
 
 .auth-message.error {
-    background: rgba(255, 93, 115, 0.1);
-    color: var(--danger);
-    border-color: rgba(255, 93, 115, 0.35);
+    background: color-mix(in srgb, #ff5d73 14%, transparent);
+    color: #ffc3cb;
+    border-color: color-mix(in srgb, #ff5d73 40%, transparent);
 }
 
 .auth-message.success {
-    background: rgba(41, 179, 107, 0.1);
-    color: var(--success);
-    border-color: rgba(41, 179, 107, 0.35);
+    background: color-mix(in srgb, #29b36b 14%, transparent);
+    color: #c8f5dd;
+    border-color: color-mix(in srgb, #29b36b 36%, transparent);
 }
 
+.auth-switch {
+    margin: 16px 0 0;
+    text-align: center;
+    color: color-mix(in srgb, #d3d9e6 62%, transparent);
+    font-size: 0.9rem;
+}
+
+.auth-switch a {
+    color: #f3f6ff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-switch a:hover,
+.auth-switch a:focus-visible {
+    text-decoration: underline;
+    outline: none;
+}
 
 @keyframes card-enter {
     from {
@@ -210,16 +374,34 @@ body {
     }
 }
 
-@media (max-width: 600px) {
-    .auth-container {
-        padding: 22px 16px 18px;
+@keyframes nav-specular-sweep {
+    0% {
+        transform: rotate(-20deg) translateX(-35%);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: rotate(-20deg) translateX(220%);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar-shell {
+        top: 10px;
+        width: 100%;
+    }
+
+    .navbar-progressive-blur {
+        inset: -4px -10px -135px -10px;
     }
 
     .navbar {
-        width: 100%;
         justify-content: space-between;
-        flex-wrap: wrap;
         gap: 4px;
+        border-radius: 12px;
     }
 
     .navbar a {
@@ -227,5 +409,13 @@ body {
         text-align: center;
         padding: 9px 8px;
         font-size: 0.78rem;
+    }
+
+    .auth-container {
+        padding: 22px 16px 18px;
+    }
+
+    .form-row.two-col {
+        grid-template-columns: 1fr;
     }
 }
