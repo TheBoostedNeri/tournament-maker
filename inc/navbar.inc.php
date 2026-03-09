@@ -1,9 +1,36 @@
 <?php $currentPage = $_GET['page'] ?? 'general/homepage'; ?>
-<nav class="navbar">
-    <a class="<?php echo $currentPage === 'general/homepage' ? 'active' : ''; ?>" href="index.php?page=general/homepage">Home</a>
-    <?php if (isset($_SESSION['userid'])): ?>
-        <a href="php/logout.php">Logout</a>
-    <?php else: ?>
-        <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
-    <?php endif; ?>
-</nav>
+<div class="navbar-shell">
+    <div class="navbar-progressive-blur" aria-hidden="true">
+        <div class="blur-layer"></div>
+        <div class="blur-layer"></div>
+        <div class="blur-layer"></div>
+        <div class="blur-layer"></div>
+        <div class="blur-layer"></div>
+    </div>
+
+    <nav class="navbar">
+        <a class="<?php echo $currentPage === 'general/homepage' ? 'active' : ''; ?>" href="index.php?page=general/homepage">Home</a>
+        <?php if (isset($_SESSION['userid'])): ?>
+            <?php $roleId = $_SESSION['roleid'] ?? 0; ?>
+            <?php // roleId: 1 = admin, 2 = referee ?>
+            <?php if ($roleId == 1): ?>
+                <a class="<?php echo $currentPage === 'admin/refree' ? 'active' : ''; ?>" href="index.php?page=admin/refree">Referees</a>
+                <a class="<?php echo $currentPage === 'admin/sports' ? 'active' : ''; ?>" href="index.php?page=admin/sports">Sports</a>
+                <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">Tournaments</a>
+                <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">Teams</a>
+
+            <?php elseif ($roleId == 2): ?>
+                <a class="<?php echo $currentPage === 'tournaments/elimination' ? 'active' : ''; ?>" href="index.php?page=tournaments/elimination">Elimination System</a>
+
+            <?php else: ?>
+                <a class="<?php echo $currentPage === 'tournaments/create' ? 'active' : ''; ?>" href="index.php?page=tournaments/create">Create Tournament</a>
+                <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">View Tournaments</a>
+                <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">My Teams</a>
+            <?php endif; ?>
+
+            <a href="php/logout.php">Logout</a>
+        <?php else: ?>
+            <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
+        <?php endif; ?>
+    </nav>
+</div>
