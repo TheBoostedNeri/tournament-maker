@@ -3,10 +3,10 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
 $showNavbar = true;
 
 include __DIR__ . '/Private/Connection.php';
-
 
 $page = $_GET['page'] ?? 'general/homepage';
 
@@ -18,11 +18,12 @@ $page = $_GET['page'] ?? 'general/homepage';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tournament Maker</title>
     <link rel="icon" href="img/tournamentmaker-logo.png">
-    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <?php
+
 $file = __DIR__ . '/inc/' . $page . '.inc.php';
 
 if ($showNavbar) {
@@ -34,6 +35,7 @@ if (file_exists($file)) {
 } else {
     echo "Page not found";
 }
+
 ?>
 
 </body>
