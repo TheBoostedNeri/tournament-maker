@@ -31,6 +31,9 @@
             <a href="php/logout.php">Logout</a>
         <?php else: ?>
             <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
+            <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="#">Tournaments</a>
+            <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="#">Teams</a>
+            <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="#">Matches</a>
         <?php endif; ?>
     </nav>
 </div>
