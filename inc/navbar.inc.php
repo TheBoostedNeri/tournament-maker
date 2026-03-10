@@ -14,7 +14,7 @@
             <?php $roleId = $_SESSION['roleid'] ?? 0; ?>
             <?php // roleId: 1 = admin, 2 = referee ?>
             <?php if ($roleId == 1): ?>
-                <a class="<?php echo $currentPage === 'admin/refree' ? 'active' : ''; ?>" href="index.php?page=admin/refree">Referees</a>
+                <a class="<?php echo $currentPage === 'general/referee_overview' ? 'active' : ''; ?>" href="index.php?page=general/referee_overview">Referees</a>
                 <a class="<?php echo $currentPage === 'admin/sports' ? 'active' : ''; ?>" href="index.php?page=admin/sports">Sports</a>
                 <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">Tournaments</a>
                 <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">Teams</a>
@@ -31,6 +31,9 @@
             <a href="php/logout.php">Logout</a>
         <?php else: ?>
             <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
+            <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="#">Tournaments</a>
+            <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="#">Teams</a>
+            <a class="<?php echo $currentPage === 'general/matches' ? 'active' : ''; ?>" href="#">Matches</a>
         <?php endif; ?>
     </nav>
 </div>
