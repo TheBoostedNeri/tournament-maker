@@ -18,7 +18,7 @@ $page = $_GET['page'] ?? 'general/homepage';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tournament Maker</title>
     <link rel="icon" href="img/tournamentmaker-logo.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Style.css">
 </head>
 <body>
 
