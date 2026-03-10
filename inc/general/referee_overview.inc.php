@@ -1,6 +1,12 @@
 <?php
 include __DIR__ . '/../../Private/Connection.php';
 
+if($_SESSION['roleid'] != 1){
+   echo "Access denied";
+   exit();
+}
+
+
 $sql = "SELECT * FROM users WHERE active = 1 AND roleid = 2";
 $stmt = $pdo->query($sql);
 $referees = $stmt->fetchAll(PDO::FETCH_ASSOC);
