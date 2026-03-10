@@ -27,25 +27,8 @@ $date = date("l, F j, Y"); // Current date
             text-align: center;
         }
 
-        nav {
-            background: #555;
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            margin: 10px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
         main {
-            padding: 40px;
+            padding: 400px;
         }
 
         footer {
@@ -63,12 +46,6 @@ $date = date("l, F j, Y"); // Current date
     <h1><?php echo $welcomeMessage; ?></h1>
     <p>Today is <?php echo $date; ?></p>
 </header>
-
-<nav>
-    <a href="index.php">Home</a>
-    <a href="about.php">About</a>
-    <a href="contact.php">Contact</a>
-</nav>
 
 <main>
     <h2>Home Page</h2>

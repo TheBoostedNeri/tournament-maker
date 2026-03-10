@@ -31,7 +31,7 @@ if (isset($_GET['userid']) && !empty($_GET['userid'])) {
 
     <h2>Edit Referee</h2>
 
-    <form action="PHP/referee_edit.php" method="post">
+    <form action="php/referee_edit.php" method="post" class="referee-form">
 
         <?php
         if (isset($_SESSION['message'])) {
@@ -45,20 +45,28 @@ if (isset($_GET['userid']) && !empty($_GET['userid'])) {
         ?>
 
 
-        <label>First Name</label>
-        <input type="text" name="firstname" value="<?php echo htmlspecialchars($data['firstname']); ?>" required>
+        <div class="field-group">
+            <label>First Name</label>
+            <input type="text" name="firstname" value="<?php echo htmlspecialchars($data['firstname']); ?>" required>
+        </div>
 
-        <label>Middle Name</label>
-        <input type="text" name="middlename" value="<?php echo htmlspecialchars($data['middlename']); ?>">
+        <div class="field-group">
+            <label>Middle Name</label>
+            <input type="text" name="middlename" value="<?php echo htmlspecialchars($data['middlename']); ?>">
+        </div>
 
-        <label>Last Name</label>
-        <input type="text" name="lastname" value="<?php echo htmlspecialchars($data['lastname']); ?>" required>
+        <div class="field-group">
+            <label>Last Name</label>
+            <input type="text" name="lastname" value="<?php echo htmlspecialchars($data['lastname']); ?>" required>
+        </div>
 
-        <label>Email</label>
-        <input type="email" name="email" value="<?php echo htmlspecialchars($data['email']); ?>" required>
+        <div class="field-group">
+            <label>Email</label>
+            <input type="email" name="email" value="<?php echo htmlspecialchars($data['email']); ?>" required>
+        </div>
 
         <input type="hidden" name="userid" value="<?php echo htmlspecialchars($data['userid']); ?>">
-        <button type="submit" name="submit">Update</button>
+        <button class="btn-submit" type="submit" name="submit">Update</button>
 
     </form>
 
