@@ -1,73 +1,52 @@
 <?php
-// PHP section at the top
-
-$title = "My First PHP Website";
-$welcomeMessage = "Welcome to my website!";
-$date = date("l, F j, Y"); // Current date
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title><?php echo $title; ?></title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f4f4;
-        }
-
-        header {
-            background: #333;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        main {
-            padding: 400px;
-        }
-
-        footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 10px;
-        }
-    </style>
+    <title>Homepage</title>
+    <link rel="stylesheet" href="Style.css">
 </head>
 
 <body>
 
-<header>
-    <h1><?php echo $welcomeMessage; ?></h1>
-    <p>Today is <?php echo $date; ?></p>
-</header>
+<div class="home-container">
 
-<main>
-    <h2>Home Page</h2>
-    <p>This is the homepage of my PHP website.</p>
+    <div class="left-panel">
+        <h2>Live Scores</h2>
 
-    <?php
-    // Example PHP logic
-    $hour = date("H");
+        <div class="score-box">
+            Example Score Box
+        </div>
 
-    if ($hour < 12) {
-        echo "<p>Good morning! ☀️</p>";
-    } elseif ($hour < 18) {
-        echo "<p>Good afternoon! 🌤️</p>";
-    } else {
-        echo "<p>Good evening! 🌙</p>";
-    }
-    ?>
-</main>
+        <div class="score-box">
+            Another Score Box
+        </div>
 
-<footer>
-    <p>© <?php echo date("Y"); ?> My Website</p>
+    </div>
+
+    <div class="right-panel">
+        <h1>Welcome</h1>
+
+        <p>
+            Sports info and latest news here.
+        </p>
+
+        <p>
+            Announcements and latest match info here.
+        </p>
+    </div>
+
+</div>
+
+
+<footer class="footer">
+    <a href="index.php?page=general/contactpage">Contact Us</a>
+    <a href="index.php?page=general/aboutpage">About Us</a>
 </footer>
 
 </body>
 </html>
+
+
+
