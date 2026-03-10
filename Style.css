@@ -42,6 +42,7 @@ th{
 td{
     padding: 12px;
     border-bottom: 1px solid #eee;
+    color: #0b0f14;
 }
 
 tr:hover{
@@ -94,6 +95,7 @@ label{
     font-weight: bold;
     display: block;
     margin-top: 10px;
+    color: black;
 }
 
 input{
@@ -611,3 +613,6 @@ body {
         grid-template-columns: 1fr;
     }
 }
+  .alert-box{
+      color: red;
+  }
