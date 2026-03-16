@@ -30,14 +30,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         }
 
-        header('Location: ../index.php?page=general/login&error=' . urlencode('Invalid email or password.'));
+        $_SESSION['message'] = "Invalid email or password";
+        header("Location: ../index.php?page=general/login");
         exit();
     }
 
-    header('Location: ../index.php?page=general/login&error=' . urlencode('Please fill in all fields.'));
+    $_SESSION['message'] = "Please fill all the fields";
+    header("Location: ../index.php?page=general/login");
     exit();
 }
 
 header('Location: ../index.php?page=general/login');
 exit();
-?>
