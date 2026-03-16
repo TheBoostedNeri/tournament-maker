@@ -2,16 +2,13 @@
     <h2 class="auth-title">Login</h2>
     <p class="auth-subtitle">Sign in to manage your tournaments and teams.</p>
 
-    <?php
-    if (isset($_SESSION['message'])) {
-        ?>
-        <div class="auth-message error">
-            <?php echo $_SESSION['message']; ?>
-        </div>
-        <?php
-        unset($_SESSION['message']);
-    }
-    ?>
+    <?php if (!empty($_GET['error'])): ?>
+        <p class="auth-message error"><?php echo htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8'); ?></p>
+    <?php endif; ?>
+
+    <?php if (!empty($_GET['success'])): ?>
+        <p class="auth-message success"><?php echo htmlspecialchars($_GET['success'], ENT_QUOTES, 'UTF-8'); ?></p>
+    <?php endif; ?>
 
     <form action="php/login.php" method="POST" class="auth-form" autocomplete="off">
         <div class="form-group">
