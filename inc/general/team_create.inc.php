@@ -6,7 +6,7 @@ if (!isset($_SESSION['roleid']) || (int) $_SESSION['roleid'] !== 1) {
     exit();
 }
 
-$sportsStmt = $pdo->query('SELECT sportid, sportname, minimumplayercount FROM sport ORDER BY sportname ASC');
+$sportsStmt = $pdo->query('SELECT sportid, sportname, minimumplayercount FROM sport ORDER BY sportname');
 $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 

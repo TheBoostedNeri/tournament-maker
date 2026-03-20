@@ -24,6 +24,6 @@
             <input type="password" name="password" id="password" required>
         </div>
 
-        <button type="submit" class="auth-btn">Login</button>
+        <button type="submit" class="btn-submit">Login</button>
     </form>
 </div>

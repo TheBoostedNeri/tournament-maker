@@ -14,7 +14,7 @@ $sql = '
         s.sportname
     FROM team t
     LEFT JOIN sport s ON s.sportid = t.sportid
-    ORDER BY t.teamname ASC
+    ORDER BY t.teamname
 ';
 
 $stmt = $pdo->query($sql);
@@ -36,7 +36,7 @@ unset($_SESSION['highlight_teamid'], $_SESSION['highlight_team_action']);
     </div>
 
     <?php if (isset($_SESSION['message'])): ?>
-        <div class="alert-box">
+        <div class="alert">
             <?php echo htmlspecialchars($_SESSION['message'], ENT_QUOTES, 'UTF-8'); ?>
         </div>
         <?php unset($_SESSION['message']); ?>
