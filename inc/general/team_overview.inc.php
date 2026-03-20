@@ -36,7 +36,7 @@ unset($_SESSION['highlight_teamid'], $_SESSION['highlight_team_action']);
     </div>
 
     <?php if (isset($_SESSION['message'])): ?>
-        <div class="alert">
+        <div class="alert-box">
             <?php echo htmlspecialchars($_SESSION['message'], ENT_QUOTES, 'UTF-8'); ?>
         </div>
         <?php unset($_SESSION['message']); ?>
