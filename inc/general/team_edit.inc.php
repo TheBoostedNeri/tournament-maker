@@ -6,7 +6,7 @@ if (!isset($_SESSION['roleid']) || (int) $_SESSION['roleid'] !== 1) {
     exit();
 }
 
-if (empty($_GET['teamid'])) {
+if (!isset($_GET['teamid']) || empty($_GET['teamid'])) {
     echo 'No teamid provided.';
     exit();
 }
@@ -22,7 +22,7 @@ if (!$team) {
     exit();
 }
 
-$sportsStmt = $pdo->query('SELECT sportid, sportname, minimumplayercount FROM sport ORDER BY sportname');
+$sportsStmt = $pdo->query('SELECT sportid, sportname, minimumplayercount FROM sport ORDER BY sportname ASC');
 $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 

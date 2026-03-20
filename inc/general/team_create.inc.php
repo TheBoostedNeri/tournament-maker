@@ -6,7 +6,7 @@ if (!isset($_SESSION['roleid']) || (int) $_SESSION['roleid'] !== 1) {
     exit();
 }
 
-$sportsStmt = $pdo->query('SELECT sportid, sportname, minimumplayercount FROM sport ORDER BY sportname');
+$sportsStmt = $pdo->query('SELECT sportid, sportname, minimumplayercount FROM sport ORDER BY sportname ASC');
 $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -36,7 +36,7 @@ $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
                     </option>
                 <?php endforeach; ?>
             </select>
-            <p id="sport-minimum-hint" class="field-hint"></p>
+            <p id="sport-minimum-hint" class="field-hint">Select a sport to see the minimum player count.</p>
         </div>
 
         <div class="field-group">
@@ -64,7 +64,7 @@ $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
             const min = Number(selected?.dataset?.minPlayercount || 0);
 
             if (!selected || !sportSelect.value) {
-                hint.textContent = '';
+                hint.textContent = 'Select a sport to see the minimum player count.';
                 return;
             }
 
