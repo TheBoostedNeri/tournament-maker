@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Referee Overview + Edit */
 .referee-container {
     width: min(1080px, calc(100% - 24px));
@@ -11,32 +12,28 @@
             inset 0 1px 0 color-mix(in srgb, #fff 16%, transparent);
     backdrop-filter: blur(15px) saturate(120%);
     -webkit-backdrop-filter: blur(15px) saturate(120%);
+=======
+/*referee overview*/
+.referee-container{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    padding: 30px;
+>>>>>>> origin/master
 }
 
-.referee-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 14px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
+.referee-container h1{
+    color: #333;
+    margin-bottom: 20px;
 }
 
-.referee-container h1 {
-    margin: 0;
-    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
-    letter-spacing: 0.02em;
-}
-
-.referee-subtitle {
-    margin: 6px 0 0;
-    color: color-mix(in srgb, #d6deea 68%, transparent);
-    font-size: 0.92rem;
-}
-
-.btn-create {
-    display: inline-block;
+.btn-create{
+    background-color: #28a745;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
     text-decoration: none;
+<<<<<<< HEAD
     color: #fff;
     font-weight: 700;
     padding: 10px 16px;
@@ -58,32 +55,31 @@
             inset 0 -8px 14px color-mix(in srgb, #000 30%, transparent);
     filter: brightness(1.06);
     outline: none;
+=======
+    display: inline-block;
+    margin-bottom: 20px;
 }
 
-.referee-table-wrap {
-    border-radius: 14px;
-    overflow: auto;
-    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
-    background: color-mix(in srgb, #111825 64%, transparent);
+.btn-create:hover{
+    background-color: #218838;
+>>>>>>> origin/master
 }
 
-.referee-table {
+table{
     width: 100%;
-    min-width: 700px;
     border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
 }
 
-.referee-table th {
+th{
+    background-color: #2c3e50;
+    color: white;
+    padding: 14px;
     text-align: left;
-    padding: 12px 14px;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: color-mix(in srgb, #ecf2f8 84%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, #fff 12%, transparent);
-    background: color-mix(in srgb, #fff 6%, transparent);
 }
 
+<<<<<<< HEAD
 .referee-table td {
     padding: 12px 14px;
     border-bottom: 1px solid color-mix(in srgb, #fff 8%, transparent);
@@ -240,16 +236,90 @@
 .form-container button {
     width: 100%;
     margin-top: 10px;
+=======
+td{
+>>>>>>> origin/master
     padding: 12px;
-    border-radius: 10px;
-    border: 1px solid color-mix(in srgb, #fff 22%, transparent);
-    background: color-mix(in srgb, #d7dce4 18%, transparent);
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover{
+    background-color: #f8f9fa;
+}
+
+.btn-edit{
+    background-color: #007bff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.btn-edit:hover{
+    background-color: #0069d9;
+}
+
+.btn-delete{
+    background-color: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.btn-delete:hover{
+    background-color: #c82333;
+}
+/*referee create*/
+
+
+
+.form-container{
+    width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+label{
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+input:focus{
+    border-color: #007bff;
+    outline: none;
+}
+
+button{
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #28a745;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
     cursor: pointer;
+<<<<<<< HEAD
     box-shadow:
             inset 0 1px 0 color-mix(in srgb, #fff 38%, transparent),
             inset 0 -8px 14px color-mix(in srgb, #000 30%, transparent);
@@ -264,20 +334,79 @@
             inset 0 1px 0 color-mix(in srgb, #fff 48%, transparent),
             inset 0 -8px 14px color-mix(in srgb, #000 32%, transparent);
     filter: brightness(1.06);
+=======
 }
 
-.back-link {
+button:hover{
+    background-color: #218838;
+}
+/*referee edit*/
+
+.form-container{
+    width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+>>>>>>> origin/master
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+label{
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+input:focus{
+    border-color: #007bff;
+    outline: none;
+}
+
+button{
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #0069d9;
+}
+
+.back-link{
     display: block;
     text-align: center;
-    margin-top: 14px;
-    color: color-mix(in srgb, #d6deea 74%, transparent);
+    margin-top: 15px;
+    color: #555;
     text-decoration: none;
 }
 
-.back-link:hover {
+.back-link:hover{
     text-decoration: underline;
 }
 
+<<<<<<< HEAD
 .alert {
     background-color: #d4edda; /* light green background /
     color: #155724;            / dark green text */
@@ -287,6 +416,8 @@
     margin-bottom: 10px;
 }
 
+=======
+>>>>>>> origin/master
 :root {
     --green-main:#2e7d32;
     --green-dark:#1b5e20;
@@ -489,10 +620,6 @@ body {
     transform: scale(0.95);
 }
 
-.auth-container h2 {
-    color: #fff;
-}
-
 .auth-container {
     width: min(100%, 500px);
     background: color-mix(in srgb, #121924 62%, transparent);
@@ -675,26 +802,6 @@ body {
 }
 
 @media (max-width: 700px) {
-    .referee-container {
-        width: calc(100% - 16px);
-        padding: 18px 14px;
-        margin-bottom: 22px;
-    }
-
-    .referee-header {
-        align-items: stretch;
-    }
-
-    .btn-create {
-        width: 100%;
-        text-align: center;
-    }
-
-    .form-container {
-        padding: 24px 16px 18px;
-        margin-top: 64px;
-    }
-
     .navbar-shell {
         top: 10px;
         width: 100%;
@@ -818,6 +925,7 @@ body {
 .simple-page-container p{
     margin-bottom:15px;
     line-height:1.6;
+<<<<<<< HEAD
 }
 
 /*=====WHITE + GREEN THEME OVERRIDE=====*/
@@ -1005,4 +1113,6 @@ body {
 .simple-page-container {
     border-color: color-mix(in srgb, var(--green-main) 34%, var(--gray));
     background: color-mix(in srgb, var(--white) 92%, var(--background));
+=======
+>>>>>>> origin/master
 }
