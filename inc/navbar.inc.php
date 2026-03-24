@@ -17,15 +17,10 @@
                 <a class="<?php echo $currentPage === 'general/referee_overview' ? 'active' : ''; ?>" href="index.php?page=general/referee_overview">Referees</a>
                 <a class="<?php echo $currentPage === 'admin/sports' ? 'active' : ''; ?>" href="index.php?page=admin/sports">Sports</a>
                 <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">Tournaments</a>
-                <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=general/team_overview">Teams</a>
+                <a class="<?php echo $currentPage === 'general/team_overview' ? 'active' : ''; ?>" href="index.php?page=general/team_overview">Teams</a>
 
             <?php elseif ($roleId == 2): ?>
                 <a class="<?php echo $currentPage === 'tournaments/elimination' ? 'active' : ''; ?>" href="index.php?page=tournaments/elimination">Elimination System</a>
-
-            <?php else: ?>
-                <a class="<?php echo $currentPage === 'tournaments/create' ? 'active' : ''; ?>" href="index.php?page=tournaments/create">Create Tournament</a>
-                <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">View Tournaments</a>
-                <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">My Teams</a>
             <?php endif; ?>
 
             <a href="php/logout.php">Logout</a>

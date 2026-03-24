@@ -296,6 +296,12 @@
     --light-gray:#eeeeee;
     --background:#f2f2f2;
     --white:#ffffff;
+    --radius-md: 10px;
+
+    /* Fallback for variables used but not defined in this block */
+    --text: #fff;
+    --bg-dark: #000;
+    --bg-mid: #333;
 }
 
 * {
@@ -356,7 +362,7 @@ body {
 
 
 .navbar-progressive-blur > .blur-layer:nth-child(1) {
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: rgba(255, 255, 255, 0.28);
     backdrop-filter: blur(2px);
     --webkit-backdrop-filter: blur(2px);
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 0) 86%);
@@ -365,7 +371,7 @@ body {
 }
 
 .navbar-progressive-blur > .blur-layer:nth-child(2) {
-    background-color: rgba(0, 0, 0, 0.18);
+    background-color: rgba(255, 255, 255, 0.38);
     backdrop-filter: blur(4px);
     --webkit-backdrop-filter: blur(4px);
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 0) 93%);
@@ -374,7 +380,7 @@ body {
 }
 
 .navbar-progressive-blur > .blur-layer:nth-child(3) {
-    background-color: rgba(0, 0, 0, 0.24);
+    background-color: rgba(255, 255, 255, 0.44);
     backdrop-filter: blur(8px);
     --webkit-backdrop-filter: blur(8px);
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 79%, rgba(0, 0, 0, 1) 86%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 0) 100%);
@@ -383,7 +389,7 @@ body {
 }
 
 .navbar-progressive-blur > .blur-layer:nth-child(4) {
-    background-color: rgba(0, 0, 0, 0.32);
+    background-color: rgba(255, 255, 255, 0.52);
     backdrop-filter: blur(16px);
     --webkit-backdrop-filter: blur(16px);
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 1) 100%);
@@ -392,7 +398,7 @@ body {
 }
 
 .navbar-progressive-blur > .blur-layer:nth-child(5) {
-    background-color: rgba(0, 0, 0, 0.36);
+    background-color: rgba(255, 255, 255, 0.66);
     backdrop-filter: blur(32px);
     --webkit-backdrop-filter: blur(32px);
     mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 93%, rgba(0, 0, 0, 1) 100%);
@@ -830,6 +836,7 @@ body {
     --light-gray: #eeeeee;
     --background: #f2f2f2;
     --white: #ffffff;
+    --radius-md: 10px;
 
     --bg-dark: var(--background);
     --bg-mid: #e8f7e8;
