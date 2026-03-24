@@ -16,7 +16,7 @@
             <?php if ($roleId == 1): ?>
                 <a class="<?php echo $currentPage === 'general/referee_overview' ? 'active' : ''; ?>" href="index.php?page=general/referee_overview">Referees</a>
                 <a class="<?php echo $currentPage === 'admin/sports' ? 'active' : ''; ?>" href="index.php?page=admin/sports">Sports</a>
-                <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">Tournaments</a>
+                <a class="<?php echo $currentPage === 'general/tournament_overview' ? 'active' : ''; ?>" href="index.php?page=general/tournament_overview">Tournaments</a>
                 <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">Teams</a>
 
             <?php elseif ($roleId == 2): ?>

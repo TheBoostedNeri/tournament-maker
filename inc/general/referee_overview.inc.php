@@ -1,9 +1,15 @@
 <?php
 include __DIR__ . '/../../Private/Connection.php';
 
-if($_SESSION['roleid'] != 1){
-   echo "Access denied";
-   exit();
+if(isset($_SESSION['roleid']) ){
+    if ($_SESSION['roleid'] != 1) {
+        echo "Access denied";
+        exit();
+    }
+}
+else {
+    echo "Access denied";
+    exit();
 }
 
 
@@ -36,15 +42,15 @@ $referees = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </thead>
             <tbody>
 
-            <?php if(!empty($referees)) {
-                foreach($referees as $row) { ?>
-                    <tr>
-                        <td><?php echo htmlspecialchars($row['firstname']); ?></td>
-                        <td><?php echo htmlspecialchars($row['middlename']); ?></td>
-                        <td><?php echo htmlspecialchars($row['lastname']); ?></td>
-                        <td><?php echo htmlspecialchars($row['email']); ?></td>
-                        <td class="referee-actions">
-                            <a class="btn-edit" href="index.php?page=general/referee_edit&userid=<?php echo $row['userid']; ?>">Edit</a>
+        <?php if(!empty($referees)) {
+            foreach($referees as $row) { ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($row['firstname']); ?></td>
+                    <td><?php echo htmlspecialchars($row['middlename']); ?></td>
+                    <td><?php echo htmlspecialchars($row['lastname']); ?></td>
+                    <td><?php echo htmlspecialchars($row['email']); ?></td>
+                    <td>
+                        <a class="btn-edit" href="index.php?page=general/referee_edit&userid=<?php echo $row['userid']; ?>">Edit</a>
 
                             <a class="btn-delete"
                                href="php/referee_delete.php?userid=<?php echo $row['userid']; ?>"
