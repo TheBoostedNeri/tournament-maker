@@ -2,7 +2,7 @@
 $host = 'localhost';
 $dbname = 'tournamentmaker';
 $username = 'root';
-$password = '';
+$password = 'NotSoVerySecure123';
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

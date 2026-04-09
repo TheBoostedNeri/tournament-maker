@@ -18,14 +18,6 @@
         Welcome to TournamentMaker, TournamentMaker is a tool to manage live Tournaments, Sports, Matches, Teams
     </p>
 
-    <p>
-        text here
-    </p>
-
-    <p>
-        text here
-    </p>
-
 </div>
 
 <footer class="footer">

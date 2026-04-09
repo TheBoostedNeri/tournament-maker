@@ -15,7 +15,7 @@
             <?php // roleId: 1 = admin, 2 = referee ?>
             <?php if ($roleId == 1): ?>
                 <a class="<?php echo $currentPage === 'general/referee_overview' ? 'active' : ''; ?>" href="index.php?page=general/referee_overview">Referees</a>
-                <a class="<?php echo $currentPage === 'admin/sports' ? 'active' : ''; ?>" href="index.php?page=admin/sports">Sports</a>
+                <a class="<?php echo $currentPage === 'general/sport_overview' ? 'active' : ''; ?>" href="index.php?page=general/sport_overview">Sports</a>
                 <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">Tournaments</a>
                 <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">Teams</a>
 
