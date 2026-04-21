@@ -15,19 +15,21 @@ $sportId = $_POST['sportid'] ?? null;
 $sportName = $_POST['sportname'] ?? '';
 $minPlayers = $_POST['minplayers'] ?? 0;
 
+//safe check so sport can't be changed if values are not hit
 if (!$sportId || empty($sportName) || $minPlayers <= 0) {
     $_SESSION['message'] = "Invalid input";
     $_SESSION['message_type'] = "error";
     header("Location: /tournament-maker/php/sport_overview.inc.php");
     exit();
 }
-
+//update sport in database
 $stmt = $pdo->prepare("
     UPDATE sport 
     SET sportname = :name, minimumplayercount = :minplayers
     WHERE sportid = :id
 ");
 
+//from FORM to QUERY
 $stmt->execute([
     ':name' => $sportName,
     ':minplayers' => $minPlayers,

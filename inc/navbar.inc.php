@@ -16,8 +16,10 @@
             <?php if ($roleId == 1): ?>
                 <a class="<?php echo $currentPage === 'general/referee_overview' ? 'active' : ''; ?>" href="index.php?page=general/referee_overview">Referees</a>
                 <a class="<?php echo $currentPage === 'general/sport_overview' ? 'active' : ''; ?>" href="index.php?page=general/sport_overview">Sports</a>
-                <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="index.php?page=tournaments/view">Tournaments</a>
+                <a class="<?php echo $currentPage === 'general/tournamentoverview' ? 'active' : ''; ?>" href="index.php?page=general/tournamentoverview">Tournaments</a>
                 <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">Teams</a>
+                <a class="<?php echo $currentPage === 'general/matchoverview' ? 'active' : ''; ?>" href="index.php?page=general/matchoverview">Matches</a>
+
 
             <?php elseif ($roleId == 2): ?>
                 <a class="<?php echo $currentPage === 'tournaments/elimination' ? 'active' : ''; ?>" href="index.php?page=tournaments/elimination">Elimination System</a>
