@@ -22,8 +22,9 @@ $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endif; ?>
 
         <div class="field-group">
+
             <label for="teamname">Team Name</label>
-            <input id="teamname" type="text" name="teamname" required>
+            <input id="teamname" type="text" name="teamname" value="<?php if(isset($_SESSION['teamname'])) { echo $_SESSION['teamname']; }?> " required>
         </div>
 
         <div class="field-group">
@@ -46,6 +47,7 @@ $sports = $sportsStmt->fetchAll(PDO::FETCH_ASSOC);
 
         <button class="btn-submit" type="submit" name="submit">Create Team</button>
     </form>
+    <?php unset($_SESSION['teamname']); ?>
 
     <a class="back-link" href="index.php?page=general/team_overview">← Back to Teams</a>
 </div>
