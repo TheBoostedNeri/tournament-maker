@@ -17,8 +17,8 @@
                 <a class="<?php echo $currentPage === 'general/referee_overview' ? 'active' : ''; ?>" href="index.php?page=general/referee_overview">Referees</a>
                 <a class="<?php echo $currentPage === 'general/sport_overview' ? 'active' : ''; ?>" href="index.php?page=general/sport_overview">Sports</a>
                 <a class="<?php echo $currentPage === 'general/tournamentoverview' ? 'active' : ''; ?>" href="index.php?page=general/tournamentoverview">Tournaments</a>
-                <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="index.php?page=tournaments/myteams">Teams</a>
-                <a class="<?php echo $currentPage === 'general/matchoverview' ? 'active' : ''; ?>" href="index.php?page=general/matchoverview">Matches</a>
+                <a class="<?php echo $currentPage === 'general/team_overview' ? 'active' : ''; ?>" href="index.php?page=general/team_overview">Teams</a>
+                <a class="<?php echo $currentPage === 'general/match_overview' ? 'active' : ''; ?>" href="index.php?page=general/match_overview">Matches</a>
 
 
             <?php elseif ($roleId == 2): ?>
@@ -30,7 +30,7 @@
             <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
             <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="#">Tournaments</a>
             <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="#">Teams</a>
-            <a class="<?php echo $currentPage === 'general/matches' ? 'active' : ''; ?>" href="#">Matches</a>
+            <a class="<?php echo $currentPage === 'general/match_overview' ? 'active' : ''; ?>" href="#">Matches</a>
         <?php endif; ?>
     </nav>
 </div>
