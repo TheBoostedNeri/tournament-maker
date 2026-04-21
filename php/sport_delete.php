@@ -29,6 +29,7 @@ $stmt = $pdo->prepare($query);
 $stmt->execute(['sportid' => $sportid]);
 $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
+//sort of fail save in case disable button doesnt work
 if ($result['team_count'] > 0 || $result['tournament_count'] > 0) {
     echo json_encode(['success' => false, 'message' => 'Sport cannot be deleted because it has teams or tournaments linked']);
     exit();
