@@ -23,6 +23,7 @@
 
             <?php elseif ($roleId == 2): ?>
                 <a class="<?php echo $currentPage === 'tournaments/elimination' ? 'active' : ''; ?>" href="index.php?page=tournaments/elimination">Elimination System</a>
+                <a class="<?php echo $currentPage === 'general/insert_score' ? 'active' : ''; ?>" href="index.php?page=general/insert_score">Insert Score</a>
             <?php endif; ?>
 
             <a href="php/logout.php">Logout</a>

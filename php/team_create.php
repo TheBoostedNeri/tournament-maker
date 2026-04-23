@@ -2,6 +2,9 @@
 session_start();
 require_once __DIR__ . '/../Private/Connection.php';
 
+$_SESSION['teamname'] = $_POST['teamname'];
+$_SESSION['sportid'] = $_POST['sportid'];
+
 if (!isset($_SESSION['roleid']) || (int) $_SESSION['roleid'] !== 1) {
     $_SESSION['message'] = 'Access denied.';
     header('Location: ../index.php?page=general/login');
@@ -43,14 +46,13 @@ if ($playercount < $minimumPlayerCount) {
 
 try {
     $insertStmt = $pdo->prepare(
-        'INSERT INTO team (teamname, sportid, playercount, tournamentid) VALUES (:teamname, :sportid, :playercount, :tournamentid)'
+        'INSERT INTO team (teamname, sportid, playercount) VALUES (:teamname, :sportid, :playercount)'
     );
 
     $insertStmt->execute([
         'teamname' => $teamname,
         'sportid' => $sportid,
         'playercount' => $playercount,
-        'tournamentid' => 0,
     ]);
 
     $_SESSION['highlight_teamid'] = (int) $pdo->lastInsertId();
@@ -59,7 +61,7 @@ try {
     header('Location: ../index.php?page=general/team_overview');
     exit();
 } catch (PDOException $e) {
-    $_SESSION['message'] = 'Error creating team.';
+    $_SESSION['message'] = 'Error creating team.' . $e->getMessage();
     header('Location: ../index.php?page=general/team_create');
     exit();
 }
