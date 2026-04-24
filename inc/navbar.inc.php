@@ -10,6 +10,7 @@
 
     <nav class="navbar">
         <a class="<?php echo $currentPage === 'general/homepage' ? 'active' : ''; ?>" href="index.php?page=general/homepage">Home</a>
+        <a class="<?php echo $currentPage === 'general/score_overview' ? 'active' : ''; ?>" href="index.php?page=general/matchoverview">Live score</a>
         <?php if (isset($_SESSION['userid'])): ?>
             <?php $roleId = $_SESSION['roleid'] ?? 0; ?>
             <?php // roleId: 1 = admin, 2 = referee ?>
@@ -29,9 +30,6 @@
             <a href="php/logout.php">Logout</a>
         <?php else: ?>
             <a class="<?php echo $currentPage === 'general/login' ? 'active' : ''; ?>" href="index.php?page=general/login">Login</a>
-            <a class="<?php echo $currentPage === 'tournaments/view' ? 'active' : ''; ?>" href="#">Tournaments</a>
-            <a class="<?php echo $currentPage === 'tournaments/myteams' ? 'active' : ''; ?>" href="#">Teams</a>
-            <a class="<?php echo $currentPage === 'general/match_overview' ? 'active' : ''; ?>" href="#">Matches</a>
         <?php endif; ?>
     </nav>
 </div>

@@ -158,6 +158,63 @@
     padding: 18px 14px;
 }
 
+.live-score-container {
+    width: min(1120px, calc(100% - 24px));
+}
+
+.live-score-header {
+    align-items: center;
+}
+
+.live-score-table {
+    min-width: 780px;
+}
+
+.live-score-team {
+    font-weight: 800;
+}
+
+.live-score-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 76px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--green-main) 12%, var(--white));
+    color: var(--green-dark);
+    font-weight: 900;
+}
+
+.live-score-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text);
+    background: color-mix(in srgb, var(--gray) 58%, var(--white));
+}
+
+.live-score-status-bezig {
+    background: color-mix(in srgb, var(--green-main) 20%, var(--white));
+    color: var(--green-dark);
+}
+
+.live-score-status-gepland {
+    background: color-mix(in srgb, #0288d1 16%, var(--white));
+    color: #075985;
+}
+
+.live-score-status-afgelopen {
+    background: color-mix(in srgb, #607d8b 18%, var(--white));
+    color: #37474f;
+}
+
 .form-container {
     width: min(100%, 500px);
     margin: clamp(70px, 10vh, 118px) auto 26px;
@@ -775,6 +832,65 @@ body {
     padding:20px;
     margin-bottom:15px;
     text-align:center;
+}
+
+.home-score-box {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+.home-score-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.home-score-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.home-score-line span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 800;
+}
+
+.home-score-line span:last-child {
+    text-align: right;
+}
+
+.home-score-line strong {
+    color: var(--green-dark);
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+
+.home-score-time {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.home-score-link {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--green-main);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.home-score-link:hover {
+    text-decoration: underline;
 }
 
 /* RIGHT SIDE */
