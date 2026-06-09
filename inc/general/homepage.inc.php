@@ -71,7 +71,7 @@ $homeScores = $homeScoresStmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         <?php endif; ?>
 
-        <a class="home-score-link" href="index.php?page=general/matchoverview">View all live scores</a>
+        <a class="home-score-link" href="index.php?page=general/score_overview">View all live scores</a>
 
     </div>
 

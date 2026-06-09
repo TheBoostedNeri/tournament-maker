@@ -31,6 +31,23 @@ if ($matchId <= 0 || $matchName === '' || $tournamentId <= 0 || $teamOneId <= 0 
     exit();
 }
 
+$duplicateStmt = $pdo->prepare("
+    SELECT *
+    FROM matches
+    WHERE match_name = :match_name
+");
+
+$duplicateStmt->execute([
+    'match_name' => $matchName,
+]);
+
+if ($duplicateStmt->fetch()) {
+    $_SESSION['message'] = 'Match name already exists.';
+    $_SESSION['message_type'] = 'error';
+    header('Location: ../index.php?page=general/match_edit&matchid=' . $matchId);
+    exit();
+}
+
 if (!in_array($status, ['Gepland', 'Bezig', 'Afgelopen'], true)) {
     $_SESSION['message'] = 'Invalid status selected.';
     $_SESSION['message_type'] = 'error';

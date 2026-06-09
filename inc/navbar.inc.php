@@ -10,7 +10,7 @@
 
     <nav class="navbar">
         <a class="<?php echo $currentPage === 'general/homepage' ? 'active' : ''; ?>" href="index.php?page=general/homepage">Home</a>
-        <a class="<?php echo $currentPage === 'general/score_overview' ? 'active' : ''; ?>" href="index.php?page=general/matchoverview">Live score</a>
+        <a class="<?php echo $currentPage === 'general/score_overview' ? 'active' : ''; ?>" href="index.php?page=general/score_overview">Live score</a>
         <?php if (isset($_SESSION['userid'])): ?>
             <?php $roleId = $_SESSION['roleid'] ?? 0; ?>
             <?php // roleId: 1 = admin, 2 = referee ?>
